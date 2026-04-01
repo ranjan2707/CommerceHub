@@ -1,0 +1,97 @@
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Maven / Spring Boot
+target/
+
+# React
+node_modules/
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#####################################
+# REACT (Frontend)
+#####################################
+
+# dependencies
+frontend/node_modules/
+node_modules/
+
+# production build
+frontend/build/
+build/
+dist/
+
+# environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# testing
+coverage/
+
+# misc
+.DS_Store
+
+#####################################
+# JAVA / SPRING BOOT (Backend)
+#####################################
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+
+# compiled files
+*.class
+
+# logs
+*.log
+
+# Spring Boot generated files
+*.jar
+*.war
+
+#####################################
+# IDE FILES
+#####################################
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+#####################################
+# OS FILES
+#####################################
+
+.DS_Store
+Thumbs.db
