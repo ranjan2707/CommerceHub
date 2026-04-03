@@ -31,12 +31,7 @@ public class ProductController {
 	@Autowired
 	private ProductService productService;
 	
-	@GetMapping("/greet")
-	public String greet(){
-		return "Hello World";
-		
-	}
-	
+
 	@GetMapping("/products")
 	public ResponseEntity<List<Product>> getAllProducts(){
 		return new ResponseEntity<>(productService.getAllProducts(),HttpStatus.OK);
@@ -56,7 +51,7 @@ public class ProductController {
 	}
 	
 	@PostMapping("/product")
-	public ResponseEntity<?> addProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile){
+	public ResponseEntity<?> addProduct(@RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile imageFile){
 		
 		try {
 			Product product1 = productService.addProduct(product,imageFile);
