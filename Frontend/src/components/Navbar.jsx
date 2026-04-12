@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import Home from "./Home"
 import axios from "axios";
-// import { json } from "react-router-dom";
-// import { BiSunFill, BiMoon } from "react-icons/bi";
+import AppContext from "../Context/Context";
 
 const Navbar = ({ onSelectCategory, onSearch }) => {
+  const { role, switchRole } = useContext(AppContext);
   const getInitialTheme = () => {
     const storedTheme = localStorage.getItem("theme");
     return storedTheme ? storedTheme : "light-theme";
@@ -131,11 +131,13 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
                     Home
                   </a>
                 </li>
-                <li className="nav-item">
-                  <a className="nav-link" href="/add_product">
-                    Add Product
-                  </a>
-                </li>
+                {role === 'StoreManager' && (
+                  <li className="nav-item">
+                    <a className="nav-link" href="/add_product">
+                      Add Product
+                    </a>
+                  </li>
+                )}
 
                 <li className="nav-item dropdown">
                   <a
@@ -171,15 +173,24 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
                   <i className="bi bi-sun-fill"></i>
                 )}
               </button>
+              <button 
+                className="btn btn-outline-primary ms-2" 
+                onClick={switchRole}
+                style={{ fontSize: '0.8rem', padding: '0.2rem 0.5rem' }}
+              >
+                Switch to {role === 'Buyer' ? 'StoreManager' : 'Buyer'}
+              </button>
               <div className="d-flex align-items-center cart">
-                <a href="/cart" className="nav-link text-dark">
-                  <i
-                    className="bi bi-cart me-2"
-                    style={{ display: "flex", alignItems: "center" }}
-                  >
-                    Cart
-                  </i>
-                </a>
+                {role === 'Buyer' && (
+                  <a href="/cart" className="nav-link text-dark">
+                    <i
+                      className="bi bi-cart me-2"
+                      style={{ display: "flex", alignItems: "center" }}
+                    >
+                      Cart
+                    </i>
+                  </a>
+                )}
                 {/* <form className="d-flex" role="search" onSubmit={handleSearch} id="searchForm"> */}
                 <input
                   className="form-control me-2"

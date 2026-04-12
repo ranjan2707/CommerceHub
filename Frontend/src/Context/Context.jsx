@@ -5,10 +5,12 @@ const AppContext = createContext({
   data: [],
   isError: "",
   cart: [],
+  role: 'Buyer',
   addToCart: (product) => {},
   removeFromCart: (productId) => {},
   refreshData:() =>{},
-  updateStockQuantity: (productId, newQuantity) =>{}
+  updateStockQuantity: (productId, newQuantity) =>{},
+  switchRole: () => {}
   
 });
 
@@ -16,6 +18,7 @@ export const AppProvider = ({ children }) => {
   const [data, setData] = useState([]);
   const [isError, setIsError] = useState("");
   const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')) || []);
+  const [role, setRole] = useState(localStorage.getItem('role') || 'Buyer');
 
 
   const addToCart = (product) => {
@@ -56,6 +59,12 @@ export const AppProvider = ({ children }) => {
     setCart([]);
   }
   
+  const switchRole = () => {
+    const newRole = role === 'Buyer' ? 'StoreManager' : 'Buyer';
+    setRole(newRole);
+    localStorage.setItem('role', newRole);
+  };
+
   useEffect(() => {
     refreshData();
   }, []);
@@ -65,7 +74,7 @@ export const AppProvider = ({ children }) => {
   }, [cart]);
   
   return (
-    <AppContext.Provider value={{ data, isError, cart, addToCart, removeFromCart,refreshData, clearCart  }}>
+    <AppContext.Provider value={{ data, isError, cart, role, switchRole, addToCart, removeFromCart,refreshData, clearCart  }}>
       {children}
     </AppContext.Provider>
   );
